@@ -3,8 +3,8 @@
 Bản web chạy trên trình duyệt, không cần cài đặt, không có đơn giá. Dựng từ bộ web 0.14 (v65) ngày 21/12/2026.
 
 ## Chạy
-- Tải kho về (Code → Download ZIP), giải nén, mở `index.html` bằng Chrome / Edge.
-- Hoặc chạy máy chủ tĩnh trong thư mục này: `python -m http.server 8796` rồi mở http://127.0.0.1:8796/
+- Tải kho về (Code → Download ZIP), giải nén.
+- Trong thư mục đã giải nén chạy máy chủ tĩnh: `python -m http.server 8796` rồi mở http://127.0.0.1:8796/ bằng Chrome / Edge.
 
 Dữ liệu sửa trên web lưu trong trình duyệt của máy đang dùng (không tự đồng bộ giữa các máy).
 
