@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi" data-theme="toi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E1E20">
+<title>ADP Bóc Tách PM - An Đức Phát Windows</title>
+<meta name="claude:search" content="Phần mềm bóc tách cửa nhôm kính trên trình duyệt: thêm bộ cửa theo mẫu, xem mặt đứng nhìn từ ngoài và mặt cắt nút NCC, BOM sản xuất, hồ sơ gia công và list cắt nhôm. Bản chia sẻ không có đơn giá, giao diện bảng điều khiển nền sáng có menu bên trái.">
+<script>/* bản xem thử 2026-12-21T08:16:44.977Z: cập nhật mới thì nạp lại dữ liệu mẫu */try{var B="2026-12-21T08:16:44.977Z";if(localStorage.getItem("adp_xem_thu_ban")!==B){Object.keys(localStorage).filter(function(k){return /^adp/.test(k)&&k!=="adp_xem_thu_ban"}).forEach(function(k){localStorage.removeItem(k)});localStorage.setItem("adp_xem_thu_ban",B)}}catch(e){}</script>
+<script>try{var t=localStorage.getItem('adp_theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="logo m">ADP</div>
+      <div><b>Bóc Tách <span class="gp">PM</span></b><small class="lb">AN ĐỨC PHÁT WINDOWS</small></div>
+    </div>
+    <nav id="nav">
+      <div class="nav-cum" data-cum="1"><div class="nav-nhom lb" role="button" tabindex="0" data-ico="₫"><span>1 · ĐẤU THẦU</span><small>bóc tách · báo giá</small></div><div class="nav-con">
+        <button data-tab="du-an" class="on"><i class="m">1.1</i>Dự án</button>
+        <div class="nav-da" data-m="thau"><div class="nav-da-ten" data-m="thau"></div><div class="nav-da-con">
+        <button data-tab="ban-ve"><i class="m">1.2</i>Nhập &amp; bản vẽ</button>
+        <button data-tab="bo-cua"><i class="m">1.3</i>Bộ cửa</button>
+        <button data-tab="kiem-tra"><i class="m">1.4</i>Kiểm tra</button>
+        <button data-tab="bao-gia"><i class="m">1.5</i>Báo giá</button>
+        <button data-tab="rev"><i class="m">1.6</i>Lịch sử REV</button>
+        </div><div class="nav-da-khac" data-m="thau"></div></div>
+        <button class="nav-them" data-them="thau" type="button"><i class="m">＋</i>Thêm dự án</button>
+      </div></div>
+      <div class="nav-cum" data-cum="2"><div class="nav-nhom lb" role="button" tabindex="0" data-ico="⚙"><span>2 · SẢN XUẤT</span><small>gia công · list cắt</small></div><div class="nav-con">
+        <button data-tab="du-an-gc"><i class="m">2.1</i>Dự án</button>
+        <div class="nav-da" data-m="gc"><div class="nav-da-ten" data-m="gc"></div><div class="nav-da-con">
+        <button data-tab="bo-cua-gc"><i class="m">2.2</i>Bộ cửa</button>
+        <button data-tab="kiem-tra-gc"><i class="m">2.3</i>Kiểm tra</button>
+        <button data-tab="bom"><i class="m">2.4</i>BOM vật tư</button>
+        <button data-tab="gia-cong"><i class="m">2.5</i>Hồ sơ gia công</button>
+        <button data-tab="list-cat"><i class="m">2.6</i>List cắt</button>
+        <button data-tab="xuat"><i class="m">2.7</i>Xuất Excel + PDF</button>
+        <button data-tab="lai-lo"><i class="m">2.8</i>Lãi lỗ thực tế</button>
+        <button data-tab="rev-gc"><i class="m">2.9</i>Lịch sử REV</button>
+        </div><div class="nav-da-khac" data-m="gc"></div></div>
+        <button class="nav-them" data-them="gc" type="button"><i class="m">＋</i>Thêm dự án</button>
+      </div></div>
+      <div class="nav-cum" data-cum="3"><div class="nav-nhom lb" role="button" tabindex="0" data-ico="▤"><span>3 · THƯ VIỆN</span><small>profile · kính · giá</small></div><div class="nav-con">
+        <button data-tab="tv-profile"><i class="m">3.1</i>Profile nhôm</button>
+        <button data-tab="tv-kinh"><i class="m">3.2</i>Kính</button>
+        <button data-tab="tv-pk"><i class="m">3.3</i>Phụ kiện · vật tư</button>
+        <button data-tab="tv-gia"><i class="m">3.4</i>Đơn giá</button><button data-tab="tv-he"><i class="m">3.5</i>Hệ nhôm · công thức</button><button data-tab="tv-quy-tac"><i class="m">3.6</i>Quy tắc kiểm tra</button>
+      </div></div>
+      <div class="nav-cum" data-cum="4"><div class="nav-nhom lb" role="button" tabindex="0" data-ico="▣"><span>4 · KHO</span><small>nhập · xuất · tồn</small></div><div class="nav-con">
+        <button data-tab="tv-kho"><i class="m">4.1</i>Nhập · xuất · tồn</button>
+      </div></div>
+      <div class="nav-cum" data-cum="5"><div class="nav-nhom lb" role="button" tabindex="0" data-ico="◎"><span>5 · HỆ THỐNG</span><small>quản trị · hướng dẫn</small></div><div class="nav-con">
+        <button data-tab="tv-quan-tri"><i class="m">5.1</i>Quản trị · dữ liệu</button>
+        <button data-tab="huong-dan"><i class="m">5.2</i>Hướng dẫn</button>
+      </div></div>    </nav>
+    <div class="side-foot">
+      <div id="stat"></div>
+      <small id="ver" class="m"></small>
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <button class="ico only-mob" id="g-menu" title="Mở menu">☰</button>
+      <div class="crumb">
+        <span class="lb">ADP · BÓC TÁCH</span>
+        <span class="lb sep">/</span>
+        <span class="lb" id="g-tab">DỰ ÁN</span>
+      </div>
+      <div class="da-ten" id="g-da">—</div>
+      <div class="sp"></div>
+      <button class="cmd" id="g-cmd" title="Bảng lệnh (Ctrl+K)"><span>Tìm lệnh, bộ cửa, mã nhôm…</span><kbd class="m">Ctrl K</kbd></button>
+      <button class="ico" id="g-theme" title="Đổi nền sáng / tối">◐</button>
+    </header>
+
+    <section class="kpi-dai" id="g-kpi" aria-label="Tổng quan dự án"></section>
+
+    <div class="banner"><span class="pill-s or m">THỬ NGHIỆM</span><span>Chưa dùng cho báo giá chính thức — số liệu báo giá thật vẫn theo Opera + form Excel. Điểm ghi <b>CHỜ XÁC NHẬN</b> chưa được anh Hậu chốt.</span></div>
+
+    <section id="tab-du-an" class="tab on"></section>
+    <section id="tab-bo-cua" class="tab"></section>
+    <section id="tab-bom" class="tab"></section>
+    <section id="tab-ban-ve" class="tab"></section>
+    <section id="tab-he-nhom" class="tab"></section>
+    <section id="tab-bao-gia" class="tab"></section>
+    <section id="tab-gia-cong" class="tab"></section>
+    <section id="tab-list-cat" class="tab"></section>
+    <section id="tab-xuat" class="tab"></section>
+    <section id="tab-lai-lo" class="tab"></section>
+    <section id="tab-rev" class="tab"></section>
+    <section id="tab-kiem-tra" class="tab"></section>
+    <section id="tab-thu-vien" class="tab"></section>
+    <section id="tab-huong-dan" class="tab"></section>
+
+    <footer class="chan"><span class="lb">ADP BÓC TÁCH PM</span><span class="lb" id="g-chan">PHIÊN BẢN 0.14 · 18/12/2026</span></footer>
+  </main>
+</div>
+
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-hop">
+    <input id="cmdk-q" placeholder="Gõ để tìm: tên tab, lệnh, ký hiệu bộ cửa, mã nhôm…" autocomplete="off">
+    <div class="cmdk-ds" id="cmdk-ds"></div>
+    <div class="cmdk-chan lb"><span>↑↓ CHỌN</span><span>ENTER MỞ</span><span>ESC ĐÓNG</span><span>ALT+1…0 NHẢY TAB</span></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="data/adp-data.js"></script><script src="data/ncc-profile.js"></script><script src="data/ncc-catalogue.js"></script><script src="data/ncc-mat-cat.js"></script><script src="data/nut-ncc.js"></script><script src="data/nut-ncc-93.js"></script><script src="data/nut-ncc-chan.js"></script><script src="data/nut-ncc-bo-sung.js"></script><script src="data/nut-ncc-93b.js"></script><script src="data/nut-ncc-120.js"></script><script src="data/nut-ncc-93c.js"></script><script src="data/ncc-ten-khac.js"></script><script src="data/ncc-cum.js"></script>
+<script src="data/thu-vien-data.js"></script><script src="data/kho-data.js"></script><script src="data/du-an-data.js"></script>
+<script src="js/luu-code.js"></script><script src="js/ma-mau.js"></script><script src="js/mat-cat.js"></script><script src="js/ve-bo.js"></script><script src="js/ve-opera.js"></script><script src="js/xuat-dxf.js"></script><script src="js/opera-list.js"></script><script src="js/kiem-quy-tac.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/luoi.js"></script>
+<script src="js/he.js"></script>
+<script src="js/nhap.js"></script>
+<script src="data/he93-data.js"></script><script src="js/he93-mo-rong.js"></script><script src="js/he93.js"></script><script src="data/he65-data.js"></script><script src="js/he65.js"></script><script src="data/nut-ncc-65.js"></script><script src="data/md65-data.js"></script><script src="js/md65.js"></script>
+<script src="js/ma-mat-dung.js"></script><script src="js/cong-thuc-gon.js"></script><script src="js/them-canh.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/toi-uu-cat.js"></script>
+<script src="js/thu-vien.js"></script>
+<script src="js/kho.js"></script>
+<script src="js/export.js"></script>
+<script src="js/in-pdf.js"></script>
+<script src="js/loc-bang.js"></script>
+<script src="js/api.js"></script>
+<script src="js/giao-dien.js"></script>
+<script src="js/lai-lo.js"></script>
+<script src="js/rev.js"></script>
+<script src="js/may-chu.js"></script>
+</body>
+</html>
