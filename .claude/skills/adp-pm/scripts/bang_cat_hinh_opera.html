@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- BẢNG CẮT TỪNG BỘ kiểu OPERA (Typology cutting list): mặt cắt NCC + chức năng + HÌNH GÓC CẮT + SL.
+     Dữ liệu: window.R = {id, anh: thư mục ảnh ICON_<mã>.png, dong:[{ma, cn, op, dai, huong:'H'|'W', g:'45x45'|'45x90'|'90x45'|'90x90', sl}]}
+     hoặc #JSON trên URL. Mặc định = T2.D2 job 96/2026 (số đọc từ bản in OPERA anh gửi 18/12/2026). -->
+<html lang="vi"><head><meta charset="utf-8"><title>Bang cat</title>
+<style>
+html,body{margin:0;background:#fff}
+.k{width:620px;box-sizing:border-box;border:1.2px solid #333;font-family:Calibri,"Segoe UI",Arial,sans-serif;color:#111;padding:8px 10px 10px}
+h3{margin:0 0 6px;font:700 14px Calibri;letter-spacing:.3px}
+table{width:100%;border-collapse:collapse}
+th{font:italic 700 12px Calibri;color:#333;border-bottom:1.2px solid #333;padding:3px 4px;text-align:left}
+td{border-bottom:0.6px dashed #999;padding:2px 4px;font-size:11.5px;height:34px;vertical-align:middle}
+td.ma{font-weight:700;white-space:nowrap;width:86px}
+td.mc{width:48px;text-align:center}td.mc img{max-width:44px;max-height:30px;display:block;margin:auto}
+td.cn{color:#8A3A00;width:150px;line-height:13px}td.cn small{display:block;color:#666;font-size:9.5px}
+td.sh{width:150px}td.sl{text-align:center;font-weight:700;width:40px}td.id{width:56px;color:#333}
+tr.tong td{border-bottom:none;font-weight:700;padding-top:5px}
+</style></head><body>
+<div class="k"><h3 id="tt"></h3><table><thead><tr><th>Mã nhôm</th><th>Mặt cắt</th><th>Chức năng</th><th>Dài cắt / góc</th><th>SL</th><th>Bộ</th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const R=Object.assign({id:'T2.D2.',anh:'mc',dong:[
+ {ma:'C3295',cn:'Nẹp kính đứng',op:'Glazing bead',dai:2146,huong:'H',g:'90x90',sl:2},
+ {ma:'C3295',cn:'Nẹp chân cánh',op:'Sill extension sill',dai:774,huong:'W',g:'90x90',sl:1},
+ {ma:'C3295',cn:'Nẹp kính ngang',op:'Glazing bead',dai:726,huong:'W',g:'90x90',sl:2},
+ {ma:'C3303',cn:'Cánh đứng trái',op:'Sash left',dai:2333,huong:'H',g:'45x90',sl:1},
+ {ma:'C3303',cn:'Cánh đứng phải',op:'Sash right',dai:2333,huong:'H',g:'45x90',sl:1},
+ {ma:'C3303',cn:'Cánh ngang trên',op:'Sash head',dai:900,huong:'W',g:'45x45',sl:1},
+ {ma:'C3304',cn:'Chân cánh',op:'Sash sill',dai:774,huong:'W',g:'90x90',sl:1},
+ {ma:'C3328',cn:'Khung đứng trái',op:'Frame left',dai:2382,huong:'H',g:'45x90',sl:1},
+ {ma:'C3328',cn:'Khung đứng phải',op:'Frame right',dai:2382,huong:'H',g:'45x90',sl:1},
+ {ma:'C3328',cn:'Khung ngang trên',op:'Frame head',dai:982,huong:'W',g:'45x45',sl:1}]},
+ window.R||{},(()=>{try{return JSON.parse(decodeURIComponent(location.hash.slice(1)))}catch(e){return{}}})());
+// hình đoạn cắt: chữ nhật 130×20, đầu 45° vát 12 px (đầu trái = góc thứ nhất)
+const hinh=(d)=>{const [a,b]=d.g.split('x').map(Number),v=12,w=136,h=20,y=3;
+ const x1t=a===45?v:0, x1b=0, x2t=w-(b===45?v:0), x2b=w;
+ return `<svg width="146" height="26"><path d="M${5+x1b},${y+h} L${5+x1t},${y} L${5+x2t},${y} L${5+x2b},${y+h} Z" fill="#fff" stroke="#222" stroke-width="1.1"/>`+
+ `<text x="${5+w/2+18}" y="${y+15}" text-anchor="end" font-family="Calibri" font-weight="700" font-size="13">${d.dai.toLocaleString('en-US')}</text>`+
+ `<text x="${5+w/2+24}" y="${y+15}" font-family="Calibri" font-weight="700" font-size="12">${d.huong}</text></svg>`;};
+document.getElementById('tt').textContent='BẢNG CẮT NHÔM – '+R.id.replace(/\.$/,'')+' (mặt cắt NCC Việt Pháp, góc cắt vẽ theo đầu thanh)';
+let sl=0;document.getElementById('tb').innerHTML=R.dong.map(d=>{sl+=d.sl;return `<tr><td class="ma">SHAL ${d.ma}</td><td class="mc"><img src="${R.anh}/ICON_${d.ma}.png"></td><td class="cn">${d.cn}<small>${d.op} · ${d.g}</small></td><td class="sh">${hinh(d)}</td><td class="sl">${d.sl}</td><td class="id">${R.id}</td></tr>`}).join('')+
+ `<tr class="tong"><td colspan="4">TỔNG SỐ ĐOẠN</td><td class="sl">${sl}</td><td></td></tr>`;
+</script></body></html>

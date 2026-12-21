@@ -1,0 +1,37 @@
+﻿ADP BÓC TÁCH PM – BẢN ĐẦY ĐỦ KHÔNG GIÁ (21/12/2026, web 0.14 bản v65)
+=====================================================================
+
+TRONG GÓI
+- Toàn bộ web (index.html, style.css, js/, fonts/, img/, cong-cu/, scripts/).
+- Toàn bộ dữ liệu trong data/:
+    du-an-data.js      : tất cả dự án Đấu thầu + Sản xuất
+    thu-vien-data.js   : Thư viện (profile, kính, phụ kiện; đơn giá đã bỏ)
+    kho-data.js        : Kho
+    adp-data.js, he93-data.js, he65-data.js, md65-data.js : dữ liệu hệ nhôm / công thức
+    ncc-*.js, nut-ncc*.js, ncc-anh/ : catalogue NCC, mặt cắt nút, ảnh catalogue
+    rev-gc-*-data.js   : lịch sử REV của các dự án sản xuất
+- KHÔNG kèm thư mục data/_sao_luu (bản sao lưu tự động, chỉ cần trên máy gốc).
+
+CÁCH CHẠY (Windows)
+1. Cài Node.js bản LTS (một lần) từ trang chính thức nodejs.org.
+2. Tải kho GitHub (Code > Download ZIP hoặc git clone), giải nén ra một thư mục, ví dụ D:\ADP_BOC_TACH_PM.
+   Không chạy thẳng trong file ZIP.
+3. Bấm đúp CHAY_WEB.bat. Trình duyệt tự mở http://127.0.0.1:8792
+   Cửa sổ đen là máy chủ: để mở trong lúc làm việc, đóng cửa sổ là tắt web.
+
+DỮ LIỆU LƯU Ở ĐÂU
+- Mọi thay đổi trên web (dự án, bộ cửa, thư viện, kho) tự ghi vào các file trong data/
+  sau khoảng 1,5 giây. Mỗi lần ghi, bản cũ được chép vào data/_sao_luu/ (giữ 30 bản).
+- Phải mở web bằng CHAY_WEB.bat thì mới ghi được vào data/.
+  Mở thẳng file index.html thì chỉ lưu tạm trong trình duyệt.
+
+GỬI LẠI SAU KHI SỬA
+- Nén lại thư mục data/ (có thể bỏ data/_sao_luu) rồi gửi lại.
+- Nếu hai người cùng sửa một dự án trên hai máy, dữ liệu không tự gộp:
+  thống nhất ai sửa dự án nào, hoặc dùng mục Dự án → Xuất dự án (JSON) / Nhập dự án
+  để chuyển từng dự án.
+
+LƯU Ý
+- Gói có dữ liệu dự án thật và đơn giá trong Thư viện: chỉ gửi cho người được phép xem.
+- Các file tính trong js/ (engine.js, luoi.js, he.js, nhap.js) và data/adp-data.js
+  là file tính của anh Hậu: không sửa trực tiếp.

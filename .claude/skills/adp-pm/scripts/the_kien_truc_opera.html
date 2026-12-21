@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Thẻ HÌNH KIẾN TRÚC kiểu bản in OPERA (Window type sheet) cho ô kiến trúc của phiếu bộ HSGC.
+     Dữ liệu: file.html#{"id":"T2.D2.","w":982,"h":2382,...} (JSON, encodeURIComponent).
+     Cửa đi 1 cánh mở quay không ngưỡng: khung C3328, cánh C3303, chân cánh C3304. Số mặc định = T2.D2 job 96/2026. -->
+<html lang="vi"><head><meta charset="utf-8"><title>The kien truc</title>
+<style>
+html,body{margin:0;background:#fff}
+.the{width:350px;height:470px;box-sizing:border-box;border:1.2px solid #333;position:relative;font-family:Calibri,"Segoe UI",Arial,sans-serif;color:#111}
+.id{position:absolute;left:8px;top:7px;border:1.6px solid #111;border-radius:9px;padding:1px 7px;font:700 16px Calibri,Arial}
+svg{position:absolute;left:0;top:0}
+.tt{position:absolute;left:20px;right:12px;top:296px;font-size:11.5px;line-height:17px;display:grid;grid-template-columns:1.25fr 1fr}
+.tt b{font-weight:600}
+</style></head><body>
+<div class="the"><div class="id" id="id"></div><svg id="sv" width="350" height="290"></svg><div class="tt" id="tt"></div></div>
+<script>
+const D=Object.assign({id:'T2.D2.',w:982,h:2382,khung:41,dinh:49,kinhW:754,kinhH:2136,lock:1050,banLe:'trai',
+  system:'VIET PHAP',series:'TRAM XLNT 550M3',name:'PS',qty:1,view:'Interior View'},
+  (()=>{try{return JSON.parse(decodeURIComponent(location.hash.slice(1)))}catch(e){return{}}})());
+document.getElementById('id').textContent=D.id;
+const sv=document.getElementById('sv'), NS='http://www.w3.org/2000/svg';
+const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;sv.appendChild(e);return e};
+// tỉ lệ: cao khả dụng 215 px
+const s=Math.min(215/D.h,150/D.w), W=D.w*s, H=D.h*s, x0=175-W/2, y0=40;
+const L={stroke:'#222','stroke-width':0.8,fill:'none'};
+// khung bao (vát góc 45 ở 2 góc trên như OPERA)
+const kf=D.khung*s+4;
+el('rect',{x:x0,y:y0,width:W,height:H,...L});
+el('path',{d:`M${x0+kf},${y0+H} V${y0+kf} H${x0+W-kf} V${y0+H}`,...L});
+el('line',{x1:x0,y1:y0,x2:x0+kf,y2:y0+kf,...L});el('line',{x1:x0+W,y1:y0,x2:x0+W-kf,y2:y0+kf,...L});
+// cánh
+const sx=x0+D.khung*s, sy=y0+D.dinh*s, sw=W-2*D.khung*s, sh=H-D.dinh*s;
+el('rect',{x:sx,y:sy,width:sw,height:sh,...L});
+// kính
+const gx=x0+(D.w-D.kinhW)/2*s, gt=(sw/s-D.kinhW)/2, gy=sy+gt*s, gw=D.kinhW*s, gh=D.kinhH*s;
+el('rect',{x:gx,y:gy,width:gw,height:gh,...L,'stroke-width':0.7});
+el('rect',{x:gx-3,y:gy-3,width:gw+6,height:gh+6,...L,'stroke-width':0.4});
+// vệt phản quang kính
+[[.28,.22,.18,.48],[.55,.2,.38,.58],[.72,.6,.6,.82]].forEach(([a,b,c,d])=>el('line',{x1:gx+gw*a,y1:gy+gh*b,x2:gx+gw*c,y2:gy+gh*d,stroke:'#2BB3C0','stroke-width':0.9}));
+// chân cánh C3304: vạch dưới kính
+el('line',{x1:sx,y1:gy+gh+3,x2:sx+sw,y2:gy+gh+3,stroke:'#2BB3C0','stroke-width':0.8});
+// bản lề + tay nắm
+const trai=D.banLe!=='phai', hx=trai?sx:sx+sw, kx=trai?sx+sw:sx, yl=y0+H-D.lock*s;
+[0.1,0.5,0.9].forEach(f=>el('rect',{x:hx-1.6,y:y0+H-(sh*(1-f))-5,width:3.2,height:10,fill:'#fff',stroke:'#222','stroke-width':0.6}));
+el('rect',{x:kx+(trai?-8:-2),y:yl-2,width:10,height:4,rx:1.5,fill:'#fff',stroke:'#222','stroke-width':0.7});
+el('rect',{x:kx-1.5,y:yl-5,width:3,height:10,fill:'#fff',stroke:'#222','stroke-width':0.6});
+// cung mở (nét đứt dưới chân, kiểu OPERA): chụm về phía bản lề
+el('path',{d:`M${x0},${y0+H+3} L${hx===sx?x0+W:x0},${y0+H+9} L${x0+W},${y0+H+3}`,fill:'none',stroke:'#555','stroke-width':0.6,'stroke-dasharray':'3 2'});
+// dim
+const dimS={stroke:'#444','stroke-width':0.6};
+const tick=(x,y)=>el('line',{x1:x-2.5,y1:y+2.5,x2:x+2.5,y2:y-2.5,stroke:'#444','stroke-width':0.8});
+// W trên
+el('line',{x1:x0,y1:y0-14,x2:x0+W,y2:y0-14,...dimS});el('line',{x1:x0,y1:y0-2,x2:x0,y2:y0-18,...dimS});el('line',{x1:x0+W,y1:y0-2,x2:x0+W,y2:y0-18,...dimS});
+tick(x0,y0-14);tick(x0+W,y0-14);
+el('rect',{x:175-17,y:y0-22,width:34,height:14,fill:'#fff'});el('text',{x:175,y:y0-11,'text-anchor':'middle','font-size':13,'font-family':'Segoe UI Light'},D.w);
+// H trái
+const dx=x0-28;
+el('line',{x1:dx,y1:y0,x2:dx,y2:y0+H,...dimS});el('line',{x1:x0-2,y1:y0,x2:dx-4,y2:y0,...dimS});el('line',{x1:x0-2,y1:y0+H,x2:dx-4,y2:y0+H,...dimS});
+tick(dx,y0);tick(dx,y0+H);
+el('text',{x:dx-4,y:y0+H/2,'text-anchor':'middle','font-size':13,'font-family':'Segoe UI Light',transform:`rotate(-90 ${dx-4} ${y0+H/2})`},D.h);
+// cao tay nắm
+const lx=kx+(trai?-16:16);
+el('line',{x1:lx,y1:yl,x2:lx,y2:y0+H,...dimS});el('line',{x1:kx,y1:yl,x2:lx+(trai?-3:3),y2:yl,...dimS});
+tick(lx,yl);tick(lx,y0+H);
+el('text',{x:lx-3,y:yl+(y0+H-yl)/2,'text-anchor':'middle','font-size':11,'font-family':'Segoe UI Light',transform:`rotate(-90 ${lx-3} ${yl+(y0+H-yl)/2})`},D.lock);
+el('text',{x:175,y:y0+H+24,'text-anchor':'middle','font-size':10.5,fill:'#333'},D.view);
+document.getElementById('tt').innerHTML=
+ `<div>System: <b>${D.system}</b></div><div>Lock dim.: <b>${D.lock} mm</b></div>`+
+ `<div>Series: <b>${D.series}</b></div><div></div><div>Name: <b>${D.name||''}</b></div><div></div>`+
+ `<div>Quantity: <b>${D.qty}</b></div><div></div><div>Ident: <b>${D.id}</b></div><div></div>`;
+</script></body></html>

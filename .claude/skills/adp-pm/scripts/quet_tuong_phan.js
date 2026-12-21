@@ -1,0 +1,17 @@
+// Quét tương phản chữ / nền (WCAG) trên web ADP – dán vào javascript_tool của tab localhost:8790.
+// Trả về số chỗ chưa đạt ở nền tối + nền sáng (chữ nhỏ cần ≥ 4,5:1; chữ ≥ 18 px hoặc ≥ 14 px đậm cần ≥ 3:1).
+// Bỏ qua: tiêu đề tô gradient (.gp/.gs), hình SVG, ô xem trước bản vẽ. Mở cả bảng lệnh Ctrl+K để quét.
+(async () => {
+  const pc = s => { let m = s.match(/rgba?\(([^)]+)\)/); if (m) { const a = m[1].split(',').map(Number); return [a[0], a[1], a[2], a[3] == null ? 1 : a[3]]; } m = s.match(/color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)/); if (m) return [m[1] * 255, m[2] * 255, m[3] * 255, m[4] == null ? 1 : +m[4]]; return [0, 0, 0, 0]; };
+  const L = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
+  const bgOf = el => { const st = []; let e = el; while (e && e.nodeType === 1) { const c = pc(getComputedStyle(e).backgroundColor); if (c[3] > 0) { st.push(c); if (c[3] >= .99) break; } e = e.parentElement; } let b = document.documentElement.dataset.theme === 'sang' ? [246, 244, 239] : [25, 25, 27]; for (let i = st.length - 1; i >= 0; i--) { const c = st[i]; b = [c[0] * c[3] + b[0] * (1 - c[3]), c[1] * c[3] + b[1] * (1 - c[3]), c[2] * c[3] + b[2] * (1 - c[3])]; } return b; };
+  const quetTP = async () => {
+    const out = []; const quet = (root, ten) => { if (!root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while (n = w.nextNode()) { const s = n.textContent.trim(); if (!s || !/[\p{L}\p{N}]/u.test(s)) continue; const el = n.parentElement; if (!el.offsetParent || el.closest('svg') || el.closest('.prev') || el.closest('.gp,.gs')) continue; const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || +cs.opacity < .3) continue; let fg = pc(cs.color); const bg = bgOf(el); if (fg[3] < 1) fg = [fg[0] * fg[3] + bg[0] * (1 - fg[3]), fg[1] * fg[3] + bg[1] * (1 - fg[3]), fg[2] * fg[3] + bg[2] * (1 - fg[3])]; const a = L(fg), b = L(bg); const r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); const fs = parseFloat(cs.fontSize), big = fs >= 18 || (fs >= 14 && +cs.fontWeight >= 700); if (r < (big ? 3 : 4.5)) out.push(ten + ' | ' + r.toFixed(2) + ' | ' + s.slice(0, 26) + ' | <' + el.tagName.toLowerCase() + '.' + String(el.className).split(' ')[0] + '> | ' + cs.color + ' / ' + bg.map(Math.round)); } };
+    for (const t of ['du-an', 'ban-ve', 'bo-cua', 'bom', 'bao-gia', 'gia-cong', 'xuat', 'kiem-tra', 'huong-dan']) { ADPApp.show(t); if (t === 'bo-cua') { const tr = document.querySelector('#tab-bo-cua tr[data-id]'); if (tr) tr.click(); } await new Promise(r => setTimeout(r, 80)); quet(document.querySelector('#tab-' + t), t); }
+    quet(document.querySelector('#g-kpi'), 'kpi'); quet(document.querySelector('.top'), 'top'); quet(document.querySelector('.side'), 'menu'); quet(document.querySelector('.banner'), 'banner');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); await new Promise(r => setTimeout(r, 120)); quet(document.querySelector('#cmdk'), 'ctrlK'); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    ADPApp.show('du-an'); return [...new Set(out)];
+  };
+  const kq = {}; for (const th of ['toi', 'sang']) { ADPGiaoDien.nen(th); await new Promise(r => setTimeout(r, 150)); kq[th] = await quetTP(); } ADPGiaoDien.nen('toi');
+  return { toi_soLoi: kq.toi.length, toi: kq.toi.slice(0, 30), sang_soLoi: kq.sang.length, sang: kq.sang.slice(0, 30) };
+})()
